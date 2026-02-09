@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barra de Búsqueda - Hola Mundo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            padding: 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #1a2a6c, #b21f1f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+        
+        .search-container {
+            display: flex;
+            margin: 30px 0 40px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 50px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .search-container:focus-within {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        #search-bar {
+            flex: 1;
+            padding: 20px 25px;
+            border: none;
+            font-size: 1.2rem;
+            background-color: #f8f9fa;
+            outline: none;
+        }
+        
+        #search-bar::placeholder {
+            color: #aaa;
+        }
+        
+        #search-btn {
+            background: linear-gradient(to right, #1a2a6c, #b21f1f);
+            color: white;
+            border: none;
+            padding: 0 35px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        #search-btn:hover {
+            background: linear-gradient(to right, #0d1b4c, #8a1717);
+            letter-spacing: 1px;
+        }
+        
+        #search-btn i {
+            margin-right: 8px;
+        }
+        
+        .result-container {
+            background-color: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            text-align: center;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eaeaea;
+            transition: all 0.5s ease;
+        }
+        
+        .result-container h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .message {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #1a2a6c;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.5s ease;
+        }
+        
+        .message.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .instructions {
+            background-color: #e8f4fc;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            border-left: 5px solid #3498db;
+        }
+        
+        .instructions h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .instructions p {
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        .instructions ul {
+            margin-top: 10px;
+            margin-left: 20px;
+            color: #555;
+        }
+        
+        .instructions li {
+            margin-bottom: 5px;
+        }
+        
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #f8f9fa;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .search-container {
+                flex-direction: column;
+                border-radius: 15px;
+            }
+            
+            #search-bar, #search-btn {
+                width: 100%;
+                padding: 18px;
+            }
+            
+            #search-btn {
+                margin-top: 0;
+                border-radius: 0 0 15px 15px;
+            }
+            
+            .message {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .message {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-search"></i> Barra de Búsqueda</h1>
+            <p class="subtitle">Escribe algo en la barra de búsqueda y haz clic en el botón para ver el mensaje</p>
+        </header>
+        
+        <div class="search-container">
+            <input type="text" id="search-bar" placeholder="Escribe algo aquí...">
+            <button id="search-btn"><i class="fas fa-search"></i> Buscar</button>
+        </div>
+        
+        <div class="result-container">
+            <h2>Resultado:</h2>
+            <div id="message" class="message"></div>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> Instrucciones</h3>
+            <p>Esta página web incluye una barra de búsqueda funcional. Puedes:</p>
+            <ul>
+                <li>Escribir cualquier texto en la barra de búsqueda</li>
+                <li>Hacer clic en el botón "Buscar" o presionar Enter para mostrar "Hola mundo"</li>
+                <li>El mensaje aparecerá con una animación en el área de resultados</li>
+            </ul>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Página web con barra de búsqueda - Desarrollada con HTML, CSS y JavaScript</p>
+    </footer>
+
+    <script>
+        // Elementos del DOM
+        const searchBar = document.getElementById('search-bar');
+        const searchBtn = document.getElementById('search-btn');
+        const messageElement = document.getElementById('message');
+        
+        // Función para mostrar el mensaje
+        function showMessage() {
+            // Obtener el texto de la barra de búsqueda
+            const searchText = searchBar.value.trim();
+            
+            // Mostrar "Hola mundo" siempre, independientemente de lo que se escriba
+            messageElement.textContent = "¡Hola mundo!";
+            
+            // Remover la clase show para reiniciar la animación
+            messageElement.classList.remove('show');
+            
+            // Forzar un reflow para reiniciar la animación
+            void messageElement.offsetWidth;
+            
+            // Añadir la clase show para activar la animación
+            messageElement.classList.add('show');
+            
+            // Si el usuario escribió algo, podemos mostrarlo en consola
+            if (searchText) {
+                console.log("Texto buscado: " + searchText);
+            }
+        }
+        
+        // Evento para el botón de búsqueda
+        searchBtn.addEventListener('click', showMessage);
+        
+        // Evento para presionar Enter en la barra de búsqueda
+        searchBar.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                showMessage();
+            }
+        });
+        
+        // Mostrar el mensaje cuando la página carga
+        window.addEventListener('load', function() {
+            // Esperar un momento para que la página cargue completamente
+            setTimeout(() => {
+                messageElement.textContent = "¡Hola mundo!";
+                messageElement.classList.add('show');
+            }, 500);
+        });
+    </script>
+</body>
+</html>
